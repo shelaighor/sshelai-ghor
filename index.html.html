@@ -1,0 +1,784 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>ShelaiGhor | Business & Fashion Advisor</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    scroll-behavior:smooth;
+}
+
+:root{
+    --bg:#080808;
+    --bg2:#111111;
+    --card:#151515;
+    --red:#ff1e1e;
+    --white:#ffffff;
+    --gray:#aaaaaa;
+    --border:rgba(255,255,255,0.08);
+}
+
+body{
+    font-family:'Poppins',sans-serif;
+    background:var(--bg);
+    color:var(--white);
+    overflow-x:hidden;
+}
+
+/* ANIMATED BACKGROUND */
+
+body::before{
+    content:'';
+    position:fixed;
+    width:700px;
+    height:700px;
+    background:radial-gradient(circle,var(--red),transparent 70%);
+    opacity:.08;
+    top:-250px;
+    right:-250px;
+    animation:moveBg 10s infinite alternate ease-in-out;
+    z-index:-1;
+}
+
+@keyframes moveBg{
+    from{
+        transform:translate(0,0) scale(1);
+    }
+    to{
+        transform:translate(-120px,100px) scale(1.2);
+    }
+}
+
+/* NAVBAR */
+
+nav{
+    width:100%;
+    position:fixed;
+    top:0;
+    left:0;
+    padding:20px 8%;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    background:rgba(0,0,0,.5);
+    backdrop-filter:blur(10px);
+    z-index:999;
+    border-bottom:1px solid var(--border);
+}
+
+.logo{
+    font-size:28px;
+    font-weight:800;
+}
+
+.logo span{
+    color:var(--red);
+}
+
+nav ul{
+    display:flex;
+    gap:35px;
+    list-style:none;
+}
+
+nav ul li a{
+    color:var(--white);
+    text-decoration:none;
+    font-size:15px;
+    transition:.3s;
+    position:relative;
+}
+
+nav ul li a:hover{
+    color:var(--red);
+}
+
+nav ul li a::after{
+    content:'';
+    position:absolute;
+    width:0;
+    height:2px;
+    background:var(--red);
+    left:0;
+    bottom:-5px;
+    transition:.3s;
+}
+
+nav ul li a:hover::after{
+    width:100%;
+}
+
+/* HERO */
+
+.hero{
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    padding:120px 8%;
+    position:relative;
+}
+
+.hero-content{
+    max-width:750px;
+    animation:fadeUp 1s ease;
+}
+
+.hero-sub{
+    color:var(--red);
+    letter-spacing:3px;
+    text-transform:uppercase;
+    margin-bottom:15px;
+    font-weight:600;
+}
+
+.hero h1{
+    font-size:70px;
+    line-height:1.1;
+    margin-bottom:25px;
+}
+
+.hero p{
+    color:var(--gray);
+    font-size:18px;
+    margin-bottom:35px;
+    line-height:1.8;
+}
+
+.btn{
+    display:inline-block;
+    padding:15px 35px;
+    background:var(--red);
+    color:white;
+    text-decoration:none;
+    border-radius:8px;
+    font-weight:600;
+    transition:.3s;
+}
+
+.btn:hover{
+    transform:translateY(-5px);
+    box-shadow:0 10px 25px rgba(255,0,0,.3);
+}
+
+/* FLOATING CARD */
+
+.floating-card{
+    position:absolute;
+    right:8%;
+    top:50%;
+    transform:translateY(-50%);
+    width:320px;
+    background:rgba(255,255,255,.03);
+    border:1px solid var(--border);
+    backdrop-filter:blur(15px);
+    padding:35px;
+    border-radius:20px;
+    animation:floatCard 4s infinite ease-in-out;
+}
+
+@keyframes floatCard{
+    0%{
+        transform:translateY(-50%) translateX(0);
+    }
+    50%{
+        transform:translateY(-55%) translateX(-10px);
+    }
+    100%{
+        transform:translateY(-50%) translateX(0);
+    }
+}
+
+.floating-card h3{
+    margin-bottom:20px;
+    font-size:24px;
+}
+
+.floating-card p{
+    color:var(--gray);
+    line-height:1.8;
+}
+
+/* SECTION */
+
+section{
+    padding:100px 8%;
+}
+
+.section-title{
+    font-size:42px;
+    margin-bottom:60px;
+    position:relative;
+    display:inline-block;
+}
+
+.section-title::after{
+    content:'';
+    position:absolute;
+    left:0;
+    bottom:-10px;
+    width:60px;
+    height:4px;
+    background:var(--red);
+}
+
+/* SERVICES */
+
+.services-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+    gap:30px;
+}
+
+.service-card{
+    background:var(--card);
+    padding:40px 30px;
+    border-radius:18px;
+    border:1px solid var(--border);
+    transition:.4s;
+    position:relative;
+    overflow:hidden;
+}
+
+.service-card::before{
+    content:'';
+    position:absolute;
+    width:100%;
+    height:100%;
+    background:linear-gradient(135deg,transparent,rgba(255,0,0,.08));
+    top:0;
+    left:-100%;
+    transition:.5s;
+}
+
+.service-card:hover::before{
+    left:0;
+}
+
+.service-card:hover{
+    transform:translateY(-10px);
+    border-color:rgba(255,0,0,.3);
+}
+
+.service-card i{
+    font-size:40px;
+    color:var(--red);
+    margin-bottom:25px;
+}
+
+.service-card h3{
+    margin-bottom:15px;
+    font-size:24px;
+}
+
+.service-card p{
+    color:var(--gray);
+    line-height:1.8;
+}
+
+/* ABOUT */
+
+.about{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:60px;
+    align-items:center;
+}
+
+.about img{
+    width:100%;
+    border-radius:20px;
+    border:1px solid var(--border);
+}
+
+.about-text p{
+    color:var(--gray);
+    line-height:1.9;
+    margin-bottom:25px;
+}
+
+/* STATS */
+
+.stats{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:25px;
+    margin-top:70px;
+}
+
+.stat{
+    background:var(--card);
+    padding:35px;
+    border-radius:18px;
+    text-align:center;
+    border:1px solid var(--border);
+    transition:.4s;
+}
+
+.stat:hover{
+    transform:translateY(-8px);
+}
+
+.stat i{
+    font-size:35px;
+    color:var(--red);
+    margin-bottom:20px;
+}
+
+.stat h2{
+    font-size:42px;
+    margin-bottom:10px;
+}
+
+.stat p{
+    color:var(--gray);
+}
+
+/* CONTACT */
+
+.contact-box{
+    background:var(--card);
+    padding:50px;
+    border-radius:25px;
+    border:1px solid var(--border);
+}
+
+form{
+    display:grid;
+    gap:25px;
+}
+
+input,textarea{
+    width:100%;
+    background:#0f0f0f;
+    border:1px solid var(--border);
+    padding:18px;
+    color:white;
+    border-radius:10px;
+    font-family:'Poppins',sans-serif;
+}
+
+textarea{
+    min-height:180px;
+    resize:none;
+}
+
+input:focus,
+textarea:focus{
+    outline:none;
+    border-color:var(--red);
+}
+
+/* FOOTER */
+
+footer{
+    padding:40px 8%;
+    border-top:1px solid var(--border);
+    text-align:center;
+}
+
+.socials{
+    margin:25px 0;
+}
+
+.socials a{
+    width:50px;
+    height:50px;
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    background:var(--card);
+    margin:0 10px;
+    border-radius:50%;
+    color:white;
+    text-decoration:none;
+    transition:.3s;
+}
+
+.socials a:hover{
+    background:var(--red);
+    transform:translateY(-5px);
+}
+
+/* ANIMATION */
+
+.fade{
+    opacity:0;
+    transform:translateY(40px);
+    transition:1s;
+}
+
+.fade.show{
+    opacity:1;
+    transform:translateY(0);
+}
+
+@keyframes fadeUp{
+    from{
+        opacity:0;
+        transform:translateY(50px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+/* RESPONSIVE */
+
+@media(max-width:950px){
+
+    .hero{
+        flex-direction:column;
+        justify-content:center;
+    }
+
+    .floating-card{
+        position:relative;
+        right:auto;
+        top:auto;
+        transform:none;
+        margin-top:50px;
+        width:100%;
+    }
+
+    .hero h1{
+        font-size:52px;
+    }
+
+    .about{
+        grid-template-columns:1fr;
+    }
+
+}
+
+@media(max-width:700px){
+
+    nav{
+        flex-direction:column;
+        gap:15px;
+    }
+
+    nav ul{
+        gap:18px;
+        flex-wrap:wrap;
+        justify-content:center;
+    }
+
+    .hero h1{
+        font-size:40px;
+    }
+
+    .section-title{
+        font-size:32px;
+    }
+
+    .contact-box{
+        padding:30px;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+
+<nav>
+    <div class="logo">Shelai<span>Ghor</span></div>
+
+    <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#contact">Contact</a></li>
+    </ul>
+</nav>
+
+<!-- HERO -->
+
+<section class="hero" id="home">
+
+    <div class="hero-content">
+        <div class="hero-sub">
+            Business • Finance • Fashion
+        </div>
+
+        <h1>
+            Building Strong Brands Through Strategy & Creative Direction
+        </h1>
+
+        <p>
+            Co-owner of ShelaiGhor specializing in business strategy,
+            finance planning, marketing consulting, and fashion design.
+            Helping businesses grow with structure, branding, and innovation.
+        </p>
+
+        <a href="#contact" class="btn">
+            Work With Me
+        </a>
+    </div>
+
+    <div class="floating-card">
+        <h3>Professional Profile</h3>
+
+        <p>
+            Business Advisor<br><br>
+            Finance Department Advisor<br><br>
+            Marketing Strategist<br><br>
+            Fashion Designer<br><br>
+            Co-owner of ShelaiGhor
+        </p>
+    </div>
+
+</section>
+
+<!-- SERVICES -->
+
+<section id="services" class="fade">
+
+    <h2 class="section-title">
+        Services
+    </h2>
+
+    <div class="services-grid">
+
+        <div class="service-card">
+            <i class="fas fa-chart-line"></i>
+            <h3>Business Strategy</h3>
+            <p>
+                Helping businesses grow with structural planning,
+                development systems, and smart scaling strategies.
+            </p>
+        </div>
+
+        <div class="service-card">
+            <i class="fas fa-wallet"></i>
+            <h3>Finance Consulting</h3>
+            <p>
+                Financial guidance, budgeting systems,
+                company planning, and growth analysis.
+            </p>
+        </div>
+
+        <div class="service-card">
+            <i class="fas fa-bullhorn"></i>
+            <h3>Marketing Direction</h3>
+            <p>
+                Brand positioning, modern marketing ideas,
+                and audience growth solutions.
+            </p>
+        </div>
+
+        <div class="service-card">
+            <i class="fas fa-shirt"></i>
+            <h3>Fashion Design</h3>
+            <p>
+                Creative fashion consulting,
+                clothing concepts, and modern design direction.
+            </p>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ABOUT -->
+
+<section id="about" class="fade">
+
+    <h2 class="section-title">
+        About Me
+    </h2>
+
+    <div class="about">
+
+        <img src="https://images.unsplash.com/photo-1556740749-887f6717d7e4?q=80&w=1200&auto=format&fit=crop" alt="Business">
+
+        <div class="about-text">
+
+            <p>
+                I am a business and finance advisor specializing in
+                company development, marketing strategy, and fashion consulting.
+            </p>
+
+            <p>
+                As a co-owner of ShelaiGhor, I help businesses improve
+                their structure, branding, financial planning,
+                and creative direction.
+            </p>
+
+            <p>
+                My goal is to combine strategic business thinking
+                with modern fashion and branding to create
+                long-term professional growth.
+            </p>
+
+        </div>
+
+    </div>
+
+    <div class="stats">
+
+        <div class="stat">
+            <i class="fas fa-briefcase"></i>
+            <h2 class="counter" data-target="5">0</h2>
+            <p>Business Projects</p>
+        </div>
+
+        <div class="stat">
+            <i class="fas fa-users"></i>
+            <h2 class="counter" data-target="50">0</h2>
+            <p>Clients Guided</p>
+        </div>
+
+        <div class="stat">
+            <i class="fas fa-chart-pie"></i>
+            <h2 class="counter" data-target="3">0</h2>
+            <p>Years Experience</p>
+        </div>
+
+        <div class="stat">
+            <i class="fas fa-pen-ruler"></i>
+            <h2 class="counter" data-target="100">0</h2>
+            <p>Design Concepts</p>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- CONTACT -->
+
+<section id="contact" class="fade">
+
+    <h2 class="section-title">
+        Contact
+    </h2>
+
+    <div class="contact-box">
+
+        <form>
+
+            <input type="text" placeholder="Your Name" required>
+
+            <input type="email" placeholder="Your Email" required>
+
+            <input type="text" placeholder="Subject" required>
+
+            <textarea placeholder="Write your message here..."></textarea>
+
+            <button class="btn">
+                Send Message
+            </button>
+
+        </form>
+
+    </div>
+
+</section>
+
+<!-- FOOTER -->
+
+<footer>
+
+    <div class="logo">
+        Shelai<span>Ghor</span>
+    </div>
+
+    <div class="socials">
+
+        <a href="#">
+            <i class="fab fa-facebook-f"></i>
+        </a>
+
+        <a href="#">
+            <i class="fab fa-instagram"></i>
+        </a>
+
+        <a href="#">
+            <i class="fab fa-linkedin-in"></i>
+        </a>
+
+        <a href="#">
+            <i class="fas fa-envelope"></i>
+        </a>
+
+    </div>
+
+    <p style="color:var(--gray);">
+        © 2026 ShelaiGhor — Business & Fashion Consulting
+    </p>
+
+</footer>
+
+<script>
+
+/* FADE ANIMATION */
+
+const fades = document.querySelectorAll('.fade');
+
+window.addEventListener('scroll', () => {
+
+    fades.forEach(fade => {
+
+        const top = fade.getBoundingClientRect().top;
+
+        if(top < window.innerHeight - 100){
+            fade.classList.add('show');
+        }
+
+    });
+
+});
+
+/* COUNTER ANIMATION */
+
+const counters = document.querySelectorAll('.counter');
+
+counters.forEach(counter => {
+
+    const updateCounter = () => {
+
+        const target = +counter.getAttribute('data-target');
+
+        const count = +counter.innerText;
+
+        const increment = target / 80;
+
+        if(count < target){
+
+            counter.innerText = Math.ceil(count + increment);
+
+            setTimeout(updateCounter,25);
+
+        } else {
+
+            counter.innerText = target + '+';
+
+        }
+
+    };
+
+    updateCounter();
+
+});
+
+</script>
+
+</body>
+</html>
